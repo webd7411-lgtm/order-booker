@@ -27,22 +27,6 @@ jobs:
           rm -rf android
           flutter create . --platforms=android --org com.memonnimko --project-name order_booker_app
           cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
-          if [ -f android/build.gradle ]; then
-            cat << 'EOF' >> android/build.gradle
-
-          subprojects {
-              afterEvaluate { project ->
-                  if (project.hasProperty('android')) {
-                      project.android {
-                          if (compileSdkVersion == null) {
-                              compileSdkVersion 34
-                          }
-                      }
-                  }
-              }
-          }
-          EOF
-          fi
 
       - name: Install dependencies & Build APK
         run: |
